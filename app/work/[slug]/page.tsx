@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Mdx } from "@/components/mdx/Mdx";
 import { NextWorkTeaser } from "@/components/shared/NextWorkTeaser";
@@ -56,18 +57,30 @@ export default async function WorkDetailPage({
             {frontmatter.title}
           </h1>
 
-          {/* Info row: Location/Year · Role · Tools */}
+          {/* Info row: Client · Role · Year · Scope · Tools */}
           <div className="flex flex-wrap gap-x-16 gap-y-6">
-            {frontmatter.locationYear && (
+            {frontmatter.client && (
               <div className="flex flex-col gap-2">
-                <span className="text-sm text-body" >Location &amp; year</span>
-                <span className="text-base font-medium text-title" >{frontmatter.locationYear}</span>
+                <span className="text-sm text-body">Client</span>
+                <span className="text-base font-medium text-title">{frontmatter.client}</span>
               </div>
             )}
             {frontmatter.role && (
               <div className="flex flex-col gap-2">
                 <span className="text-sm text-body" >Role / Services</span>
                 <span className="text-base font-medium text-title" >{frontmatter.role}</span>
+              </div>
+            )}
+            {frontmatter.locationYear && (
+              <div className="flex flex-col gap-2">
+                <span className="text-sm text-body" >Location &amp; year</span>
+                <span className="text-base font-medium text-title" >{frontmatter.locationYear}</span>
+              </div>
+            )}
+            {frontmatter.scope && (
+              <div className="flex flex-col gap-2">
+                <span className="text-sm text-body">Scope</span>
+                <span className="text-base font-medium text-title">{frontmatter.scope}</span>
               </div>
             )}
             {frontmatter.tools && frontmatter.tools.length > 0 && (
@@ -81,6 +94,18 @@ export default async function WorkDetailPage({
               </div>
             )}
           </div>
+
+          {frontmatter.liveUrl && (
+            <a
+              href={frontmatter.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring inline-flex w-fit items-center gap-2 rounded-full bg-title px-5 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-90"
+            >
+              Visit live site
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+          )}
         </header>
       </Section>
 

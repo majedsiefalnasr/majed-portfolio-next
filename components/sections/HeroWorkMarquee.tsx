@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 
 /** Mixed landscape/portrait rhythm, like a desk strewn with work. */
 const shots = [
-  { src: "/work/zidney/cover.png", aspect: "aspect-[3/2]", tilt: "-0.7deg" },
+  { src: "/work/zidney/dashboard-analytics.png", aspect: "aspect-[3/2]", tilt: "-0.7deg" },
   { src: "/services/ipad-notes.png", aspect: "aspect-[4/5]", tilt: "0.8deg" },
-  { src: "/work/aurora/cover.png", aspect: "aspect-[3/2]", tilt: "-0.4deg" },
+  { src: "/work/ferp/pos-menu.png", aspect: "aspect-[3/2]", tilt: "-0.4deg" },
   { src: "/services/ipad-keyboard.png", aspect: "aspect-[4/5]", tilt: "0.6deg" },
-  { src: "/work/bloom/cover.png", aspect: "aspect-[3/2]", tilt: "-0.6deg" },
-  { src: "/work/pulse/cover.png", aspect: "aspect-[3/2]", tilt: "0.5deg" },
+  { src: "/work/yemenia/flights.png", aspect: "aspect-[3/2]", tilt: "-0.6deg" },
+  { src: "/work/egyptian-visa/general.png", aspect: "aspect-[3/2]", tilt: "0.5deg" },
 ];
 
 function onShotAnimEnd(e: React.AnimationEvent<HTMLDivElement>) {

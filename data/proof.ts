@@ -37,12 +37,10 @@ export const proofCards: ProofCard[] = [
     kicker: "Project results",
     icon: "TrendingUp",
     lines: [
-      { text: "Quote turnaround: 3.1h → 22min", strong: true },
-      { text: "Task success: 58% → 92%", strong: true },
-      { text: "SUS score: 54 → 81", strong: true },
+      { text: "6 end-to-end product designs", strong: true },
+      { text: "EdTech, GovTech, POS, and airline", strong: true },
+      { text: "Each shipped as a working prototype", strong: true },
     ],
-    source: "Atlas Freight flagship case",
-    demo: true,
   },
   {
     kicker: "How I work",

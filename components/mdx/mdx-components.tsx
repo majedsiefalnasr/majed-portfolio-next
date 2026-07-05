@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import { DeviceMockup } from "@/components/motion/DeviceMockup";
+import { DesignMarquee } from "@/components/mdx/DesignMarquee";
+import { FigmaEmbed } from "@/components/mdx/FigmaEmbed";
 import { ImageGallery } from "@/components/mdx/ImageGallery";
 import { MetricBlock } from "@/components/mdx/MetricBlock";
 import { ZoomImage } from "@/components/mdx/ZoomImage";
@@ -41,6 +43,8 @@ export const mdxComponents: MDXComponents = {
   ),
   // Custom blocks
   DeviceMockup,
+  DesignMarquee,
+  FigmaEmbed,
   ImageGallery,
   MetricBlock,
 };

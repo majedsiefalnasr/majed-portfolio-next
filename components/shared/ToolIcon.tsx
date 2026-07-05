@@ -7,6 +7,11 @@ const TOOL_ICONS: Record<string, string> = {
   illustrator: "/tools/illustrator.png",
   photoshop: "/tools/photoshop.png",
   react: "/tools/react.svg",
+  vue: "/tools/vue.svg",
+  typescript: "/tools/typescript.svg",
+  ts: "/tools/typescript.svg",
+  tailwind: "/tools/tailwind.svg",
+  tailwindcss: "/tools/tailwind.svg",
 };
 
 interface ToolIconProps {

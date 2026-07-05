@@ -1,0 +1,98 @@
+---
+title: Bookment
+description: A booking marketplace that connects people with service providers — salons, barbers, clinics — and turns a multi-step phone call into a three-tap booking.
+cover: /work/bookment/home.png
+tags:
+  - Marketplace
+  - Web Platform
+  - Product Design
+metrics:
+  - value: End-to-end
+    label: Discover to booked
+  - value: Multi-service
+    label: Bookings per visit
+  - value: Web
+    label: Responsive platform
+order: 11
+featured: false
+deviceType: desktop
+covers:
+  desktop: /work/bookment/home.png
+  left: /work/bookment/provider-profile.png
+  right: /work/bookment/book-select-date.png
+gallery:
+  - /work/bookment/home.png
+  - /work/bookment/provider-profile.png
+  - /work/bookment/book-select-date.png
+accent: "#fde2e1"
+banner: "#b91c1c"
+client: "Bookment"
+locationYear: "2025"
+role: "Product Designer"
+scope: "UX/UI, web platform, booking flow"
+tools:
+  - Figma
+---
+
+Bookment is a web marketplace — "what you want, when you want" — that lets
+people find a service provider, check real availability, and book without
+ever picking up the phone.
+
+## The challenge
+
+Booking a haircut, a treatment, or an appointment usually means calling
+around, checking availability over the phone, and hoping the time still
+holds by the time you show up. The platform needed to make that entire loop
+self-service: browse providers by category, see honest availability, and
+walk away with a confirmed slot — while still giving providers a storefront
+that sells their work.
+
+## The approach
+
+Three things had to work together: **discovery** (search and category
+browse with ratings and recommendations), the **provider profile** (services,
+pricing, staff, reviews, and a live calendar), and **booking** (pick a
+service, a time, a staff member, add a second service, confirm, pay). I kept
+each provider profile structured the same way so a customer's mental model
+transfers from one shop to the next.
+
+<DeviceMockup url="bookment.app">
+  <img src="/work/bookment/provider-profile.png" alt="Service provider profile — services, hours, reviews, and top-rated staff" className="absolute inset-0 h-auto w-full object-top" />
+</DeviceMockup>
+
+The booking flow is a single overlay, not a page redirect: pick a date,
+pick a time slot from real availability, stack on another service if you
+want one, then confirm — staying in context the whole way through.
+
+## Selected screens
+
+Explore, provider profile, booking flow, and the customer's appointment
+history. Drag to scrub, click any screen to enlarge.
+
+<DesignMarquee
+  images={[
+    { src: "/work/bookment/home.png", alt: "Home — recommended and popular providers by category" },
+    { src: "/work/bookment/explore.png", alt: "Explore — hair salon category with provider grid" },
+    { src: "/work/bookment/explore-filters.png", alt: "Explore filters — refine by service, price, and availability" },
+    { src: "/work/bookment/provider-profile.png", alt: "Provider profile — services, reviews, and top-rated staff" },
+    { src: "/work/bookment/provider-staff.png", alt: "Provider staff — book a specific team member" },
+    { src: "/work/bookment/book-select-date.png", alt: "Booking — pick a date, time, and add another service" },
+    { src: "/work/bookment/book-confirm.png", alt: "Booking — confirm details before payment" },
+    { src: "/work/bookment/profile-appointments.png", alt: "Customer profile — upcoming and past appointments" },
+  ]}
+/>
+
+## The result
+
+A booking experience that goes from browse to confirmed appointment without
+a phone call, with provider profiles structured consistently enough to
+support a marketplace of categories beyond the first one.
+
+<MetricBlock
+  metrics={[
+    { value: "End-to-end", label: "Discover, book, pay" },
+    { value: "Multi-service", label: "Stack bookings in one flow" },
+    { value: "1", label: "Consistent provider profile pattern" },
+    { value: "Web", label: "Responsive platform" },
+  ]}
+/>

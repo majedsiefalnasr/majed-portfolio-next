@@ -62,23 +62,21 @@ test.describe("Portfolio", () => {
   test("flagship work entry renders all template sections", async ({
     page,
   }) => {
-    await page.goto("/work/atlas-freight");
+    await page.goto("/work/zidney");
     await expect(
-      page.getByRole("heading", { level: 1, name: "Atlas Freight" }),
+      page.getByRole("heading", { level: 1, name: "Zidney" }),
     ).toBeVisible();
     for (const section of [
-      "Executive summary",
-      "Research insights",
-      "Design decisions",
-      "Validation and testing",
-      "Lessons learned",
+      "The challenge",
+      "The approach",
+      "What the platform does",
+      "Selected screens",
+      "The result",
     ]) {
       await expect(
         page.getByRole("heading", { name: section }),
       ).toBeVisible();
     }
-    // Demo disclosure must stay until real client work replaces it.
-    await expect(page.getByText(/Flagship demo case study/i)).toBeVisible();
   });
 
   test("booking CTA is wired", async ({ page }) => {

@@ -1,8 +1,14 @@
 "use client";
 
+import { useState, type MouseEvent } from "react";
 import { CarouselButton } from "@/components/ui/CarouselButton";
 import { LaptopMockup } from "@/components/shared/LaptopMockup";
 import { BrowserMock } from "@/components/shared/BrowserMock";
+import {
+  Lightbox,
+  type LightboxImage,
+  type LightboxOrigin,
+} from "@/components/ui/Lightbox";
 import { useCarousel } from "@/lib/use-carousel";
 import type { Work } from "@/types";
 
@@ -22,7 +28,37 @@ export function WorkHeroSlider({ work }: WorkHeroSliderProps) {
   const cover = work.covers?.desktop ?? work.cover ?? "";
   const screenshot = cover;
 
-  const slides = [
+  // Gallery screens double as lightbox images.
+  const galleryImages: LightboxImage[] = (work.gallery ?? []).map((src, i) => ({
+    src,
+    alt: `${title} — screen ${i + 1}`,
+  }));
+  const [index, setIndex] = useState<number | null>(null);
+  const [origin, setOrigin] = useState<LightboxOrigin | null>(null);
+
+  function onOpen(e: MouseEvent<HTMLButtonElement>, i: number) {
+    const r = e.currentTarget.getBoundingClientRect();
+    setOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width });
+    setIndex(i);
+  }
+
+  // When `gallery` is set, show the real screens as plain images (top of each
+  // screen, full slide width) — no device chrome, no background, no border.
+  // Each tile opens the shared lightbox.
+  const gallerySlides = galleryImages.map((img, i) => (
+    <button
+      key={img.src}
+      type="button"
+      onClick={(e) => onOpen(e, i)}
+      aria-label={`Enlarge image: ${img.alt}`}
+      className="focus-ring block h-[300px] w-full cursor-zoom-in overflow-hidden rounded-card sm:h-[480px]"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={img.src} alt={img.alt} className="w-full" draggable={false} />
+    </button>
+  ));
+
+  const mockSlides = [
     <div
       key="laptop-hero"
       className="flex h-[300px] items-center justify-center overflow-hidden rounded-card sm:h-[480px]"
@@ -65,12 +101,14 @@ export function WorkHeroSlider({ work }: WorkHeroSliderProps) {
     </div>,
   ];
 
+  const slides = gallerySlides.length > 0 ? gallerySlides : mockSlides;
+
   return (
     <div className="mx-[calc(50%-50vw)] flex w-screen flex-col gap-8">
       <ul
         ref={ref}
         aria-label={`${title} gallery`}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 px-[max(1.25rem,calc(50vw-30.625rem))] scroll-px-[max(1.25rem,calc(50vw-30.625rem))] sm:gap-16 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 px-[max(1.25rem,calc(50vw-30.625rem))] scroll-px-[max(1.25rem,calc(50vw-30.625rem))] select-none sm:gap-16 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:cursor-grab md:active:cursor-grabbing"
       >
         {slides.map((slide, i) => (
           <li key={i} className="w-[min(61.25rem,92vw)] shrink-0 snap-start">
@@ -83,6 +121,16 @@ export function WorkHeroSlider({ work }: WorkHeroSliderProps) {
         <CarouselButton direction="prev" onClick={scrollPrev} disabled={!canPrev} />
         <CarouselButton direction="next" onClick={scrollNext} disabled={!canNext} />
       </div>
+
+      {galleryImages.length > 0 && (
+        <Lightbox
+          images={galleryImages}
+          index={index}
+          onClose={() => setIndex(null)}
+          onNavigate={setIndex}
+          origin={origin}
+        />
+      )}
     </div>
   );
 }

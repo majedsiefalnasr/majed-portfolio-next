@@ -73,3 +73,6 @@ design-resources/
 
 # bmad output
 _bmad-output/
+
+# work cases
+.work/

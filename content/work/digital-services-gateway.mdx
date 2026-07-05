@@ -1,0 +1,125 @@
+---
+title: Digital Services Gateway
+description: A digital government-services portal for a Yemeni diplomatic mission — passport, document, and consular requests handled online, in Arabic, end to end.
+cover: /work/digital-services-gateway/web-main.png
+tags:
+  - GovTech
+  - Service Portal
+  - Product Design
+metrics:
+  - value: Arabic-first
+    label: Right-to-left UX
+  - value: Web + app
+    label: One service system
+  - value: Ticketed
+    label: Queue-backed requests
+  - value: Multi-step
+    label: Guided service orders
+order: 4
+featured: true
+deviceType: desktop
+covers:
+  desktop: /work/digital-services-gateway/web-main.png
+  left: /work/digital-services-gateway/home.png
+  right: /work/digital-services-gateway/services.png
+gallery:
+  - /work/digital-services-gateway/web-main.png
+  - /work/digital-services-gateway/home.png
+  - /work/digital-services-gateway/services.png
+accent: "#ece0c8"
+banner: "#b8902e"
+client: "Ultimate Solutions"
+locationYear: "2025"
+role: "Product Designer"
+scope: "UX/UI, service flows, design system, prototyping"
+tools:
+  - Figma
+---
+
+The Digital Services Gateway moves a diplomatic mission's consular work online:
+passport renewal, document attestation, and other official requests, each
+handled as a guided, ticket-backed service order — fully in Arabic, on both web
+and app.
+
+## The challenge
+
+Consular services are bureaucratic by nature: every request has its own rules,
+documents, and conditions, and citizens abroad often face the choice of an
+in-person visit or an opaque email thread. The portal had to make that process
+self-serve without losing the rigor — present each service clearly, state its
+terms up front, collect the right documents, and give the applicant a tracked
+request they can follow.
+
+Two constraints shaped everything. The product is **Arabic-first**, so the
+entire layout, flow, and components are designed right-to-left. And it had to
+work as both a public **website** (discover services, read news) and a focused
+**application** for placing and tracking orders.
+
+## The approach
+
+I structured the gateway around a catalog of services and a single, repeatable
+**service-order flow**. Browse or search the catalog, open a service, read its
+terms, then step through data entry, document upload, and review before
+submitting. A queue ticket ties the request to a trackable number, so "I sent
+it and heard nothing" becomes "request 125463, in progress".
+
+The same service model powers two surfaces from one design system: a public
+website that markets the mission and its services, and the application where the
+actual work happens — consistent components, RTL throughout.
+
+## The service-order flow
+
+Each request follows the same spine, so a citizen learns it once:
+
+- **Discover** — a searchable catalog of consular services, each with a clear
+  summary.
+- **Terms** — the conditions and required documents stated before any data entry.
+- **Apply** — guided steps for applicant data and document upload.
+- **Review & submit** — confirm everything, then receive a tracked ticket.
+
+## Try the prototypes
+
+The real Figma flows — the application and the public website.
+
+<FigmaEmbed
+  url="https://www.figma.com/proto/1GrQMX3e2PD72Er5Xk5GC5/Digital-Services-Gateway?node-id=2-396&t=ANakd23bn7x2lw81-1"
+  title="Service application — interactive prototype"
+/>
+
+<FigmaEmbed
+  url="https://www.figma.com/proto/8cbHhjKtdLU9ChmSclhpQB/Website?node-id=2-396&t=PTxHdG3HEBTDXhDv-1"
+  title="Public website — interactive prototype"
+/>
+
+## Selected screens
+
+Across the portal — website, service catalog, and the order flow. Drag to scrub,
+click any screen to enlarge.
+
+<DesignMarquee
+  images={[
+    { src: "/work/digital-services-gateway/web-main.png", alt: "Public website home — mission news and the digital services catalog" },
+    { src: "/work/digital-services-gateway/home.png", alt: "Services gateway home — search and featured consular services" },
+    { src: "/work/digital-services-gateway/services.png", alt: "Service catalog — browse all consular services" },
+    { src: "/work/digital-services-gateway/order-2.png", alt: "Service order — terms and conditions before applying" },
+    { src: "/work/digital-services-gateway/order-4.png", alt: "Service order — applicant data and document entry" },
+    { src: "/work/digital-services-gateway/order-6.png", alt: "Service order — review before submitting" },
+    { src: "/work/digital-services-gateway/search.png", alt: "Search overlay — find a service fast" },
+  ]}
+/>
+
+## The result
+
+A self-serve consular portal that turns scattered, in-person bureaucracy into a
+clear online flow: a searchable catalog, terms stated up front, document capture
+in-flow, and a tracked ticket per request — Arabic-first, on web and app, from
+one shared design system.
+
+<MetricBlock
+  metrics={[
+    { value: "Arabic-first", label: "RTL by design" },
+    { value: "Web + app", label: "One service system" },
+    { value: "Ticketed", label: "Trackable requests" },
+    { value: "1 catalog", label: "Every consular service" },
+  ]}
+/>

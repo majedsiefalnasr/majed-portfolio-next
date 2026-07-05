@@ -1,0 +1,122 @@
+---
+title: Yemenia Airways
+description: A guided flight-booking flow for Yemenia Airways — search to confirmed — designed around real route limits and the visa and residence documents Yemen travel requires.
+cover: /work/yemenia/flights.png
+tags:
+  - Airline
+  - Booking Flow
+  - Product Design
+metrics:
+  - value: "4 steps"
+    label: Search to confirmed
+  - value: Visa-aware
+    label: Travel docs in-flow
+  - value: Always-on
+    label: Trip summary & price
+  - value: Bilingual
+    label: Arabic + English
+order: 3
+featured: true
+deviceType: desktop
+covers:
+  desktop: /work/yemenia/flights.png
+  left: /work/yemenia/search.png
+  right: /work/yemenia/review.png
+gallery:
+  - /work/yemenia/search.png
+  - /work/yemenia/flights.png
+  - /work/yemenia/review.png
+accent: "#ffd9d9"
+banner: "#e03131"
+client: "Yemenia Airways"
+locationYear: "2025"
+role: "Product Designer"
+scope: "UX/UI, booking flow, prototyping"
+tools:
+  - Figma
+---
+
+Yemenia Airways is a flight-booking flow that takes a traveler from "where to?"
+to a confirmed booking — designed around the things that make booking a Yemen
+flight different: limited routes, group travel, and the visa and residence
+documents passengers must provide before they fly.
+
+## The challenge
+
+Booking a flight is one of the most abandonment-prone flows on the web: many
+steps, real money, and little tolerance for confusion. Yemenia adds constraints
+most booking engines never handle. Routes are restricted — some services run
+exclusively to a single destination — so a traveler can hit a dead end late if
+the limit isn't surfaced early. And before flying, passengers must supply
+passport, visa, and residence documentation, often for several people at once.
+
+The flow had to carry all of that without feeling like paperwork: clear at every
+step, honest about price, and bilingual (Arabic and English) from the first
+screen.
+
+## The approach
+
+I designed it as a guided, stepped journey — **search → flights → passenger &
+visa → review → payment** — with a progress indicator so travelers always know
+where they are and what's left. A **trip summary sits beside every step**, route
+and running total in view, so the price is never a surprise at the end.
+
+Route limits surface up front: the search screen states plainly when a service
+runs to one destination only, before anyone invests in filling the form. The
+passenger step structures the hard part — personal, passport, and visa or
+residence details, repeated cleanly per passenger, with document upload built
+into the flow rather than bolted on after.
+
+## The booking flow
+
+Four steps, each doing one job well:
+
+- **Search** — pick trip type, route, date, and class, with route constraints
+  stated before you commit.
+- **Select flight** — compare departures by schedule, duration, and price; the
+  trip summary tallies fares and baggage live.
+- **Passenger & visa** — capture each traveler's personal, passport, and
+  residence details, with in-flow document upload.
+- **Review** — flight details, every passenger verified, and a full price
+  breakdown before continuing to payment.
+
+## Try the prototype
+
+The real Figma flow — book a trip end to end.
+
+<FigmaEmbed
+  url="https://www.figma.com/proto/bA9NPHuyS8m0njvxdPUBt8/Yemenia-Airways?node-id=2834-968&t=8V23V4msoVGYsCGp-1"
+  title="Yemenia Airways — interactive booking prototype"
+/>
+
+## Selected screens
+
+The flow end to end — search, flight selection, passenger and visa capture, and
+review. Drag to scrub, click any screen to enlarge.
+
+<DesignMarquee
+  images={[
+    { src: "/work/yemenia/search.png", alt: "Flight search — trip type, route, date, class, with route-limit notice" },
+    { src: "/work/yemenia/flights.png", alt: "Select departure flight — schedule, duration, and price with live trip summary" },
+    { src: "/work/yemenia/visa.png", alt: "Visa or residence information — passenger, passport, and document upload" },
+    { src: "/work/yemenia/review.png", alt: "Review your booking — flight details, passengers, and price breakdown" },
+    { src: "/work/yemenia/review-1.png", alt: "Review your booking — passenger verification and fare summary" },
+    { src: "/work/yemenia/review-2.png", alt: "Review your booking — payment options and final total" },
+  ]}
+/>
+
+## The result
+
+A booking flow that turns Yemenia's real constraints into clarity instead of
+friction: route limits stated before the work, a trip summary that keeps price
+honest throughout, and travel-document capture handled inside the journey — for
+one passenger or a whole family, in Arabic or English.
+
+<MetricBlock
+  metrics={[
+    { value: "4 steps", label: "Search to confirmed" },
+    { value: "Always-on", label: "Trip summary & price" },
+    { value: "Visa-aware", label: "Residence docs in-flow" },
+    { value: "Bilingual", label: "Arabic + English" },
+  ]}
+/>

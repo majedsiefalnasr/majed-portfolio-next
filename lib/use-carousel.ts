@@ -29,6 +29,57 @@ export function useCarousel<T extends HTMLElement = HTMLUListElement>() {
     };
   }, [update]);
 
+  // Click-and-drag to scroll (mouse only — touch keeps native momentum
+  // scrolling). A drag past a small threshold suppresses the click that
+  // follows so it can't trigger a tile's onClick (e.g. opening a lightbox).
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let down = false;
+    let moved = false;
+    let startX = 0;
+    let startScroll = 0;
+
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = el.scrollLeft;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      el.scrollLeft = startScroll - dx;
+    };
+    const onUp = () => {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        const suppress = (ev: Event) => {
+          ev.stopPropagation();
+          ev.preventDefault();
+        };
+        el.addEventListener("click", suppress, { capture: true, once: true });
+        // Drop the guard if no click fires (e.g. drag ended off a tile).
+        setTimeout(
+          () => el.removeEventListener("click", suppress, { capture: true }),
+          0,
+        );
+      }
+    };
+
+    el.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    return () => {
+      el.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+  }, []);
+
   const scrollByDir = useCallback((dir: 1 | -1) => {
     const el = ref.current;
     if (!el) return;

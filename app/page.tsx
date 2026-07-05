@@ -24,7 +24,11 @@ export default async function HomePage() {
     getAllWork(),
     features.blog ? getAllBlogPosts() : Promise.resolve([]),
   ]);
-  const featuredWork = workItems[0];
+  // Home surfaces curate by `featured` and order by `order` (priority);
+  // the /work listing still shows everything.
+  const featuredProjects = workItems.filter((w) => w.featured);
+  const stackItems = featuredProjects.length > 0 ? featuredProjects : workItems;
+  const featuredWork = stackItems[0];
 
   return (
     <>
@@ -40,7 +44,7 @@ export default async function HomePage() {
         </SectionIntro>
         {featuredWork && (
           <div className="mt-10">
-            <ProjectsStack workItems={workItems} />
+            <ProjectsStack workItems={stackItems} />
             <div className="mt-14 flex flex-col items-center gap-4 text-center">
               <span className="text-3xl" aria-hidden>
                 🍀

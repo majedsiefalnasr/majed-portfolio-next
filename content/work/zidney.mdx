@@ -1,67 +1,200 @@
 ---
 title: Zidney
-description: A ground-up redesign of the student learning experience, turning a cluttered LMS into a focused daily workspace.
-cover: /work/zidney/cover.png
+description: An educational SaaS platform that unifies learning services, content authoring, and institution analytics into one role-based product foundation.
+cover: /work/zidney/dashboard-analytics.png
 tags:
-  - UX/UI
-  - Dashboard
-  - Redesign
+  - EdTech
+  - SaaS Platform
+  - Design System
 metrics:
-  - value: Enterprise
-    label: Company type
-  - value: Application
-    label: Project type
-  - value: 3.25x CLI
-    label: Result
-demo: true
+  - value: EdTech
+    label: Sector
+  - value: SaaS platform
+    label: Product type
+  - value: 3 role apps
+    label: Built
 order: 1
 featured: true
 logo: /work/zidney/lockup.png
 deviceType: desktop
 covers:
-  desktop: /work/zidney/screenshot.png
-  left: /work/zidney/screenshot.png
-  right: /work/zidney/screenshot.png
-accent: "#aee5a0"
-banner: "#30e060"
-locationYear: "The Netherlands ©2023"
-role: "Design & Development"
+  desktop: /work/zidney/dashboard-analytics.png
+  left: /work/zidney/dashboard-student.png
+  right: /work/zidney/dashboard-admin.png
+gallery:
+  - /work/zidney/dashboard-analytics.png
+  - /work/zidney/dashboard-student.png
+  - /work/zidney/dashboard-admin.png
+accent: "#d3e9e5"
+banner: "#0f4f4c"
+client: "Al Majed Solutions (internal product)"
+locationYear: "2025–2026"
+role: "Founder · Product Designer · Frontend Engineer"
+scope: "Product strategy, UX/UI, design system, frontend architecture"
+liveUrl: "https://zidney.majedsiefalnasr.dev"
 tools:
   - Figma
-  - React
-  - Framer
-  - Notion
+  - Vue
+  - TypeScript
+  - Tailwind
 ---
 
-> **Demo content** — placeholder case study so every layout can be tested with
-> real data. Replace with the actual project write-up.
+Zidney is a cloud-based educational platform that gives institutions one place
+to run learning services, author assessments, and read what's actually
+happening across their students — all on a single product foundation.
 
 ## The challenge
 
-Zidney's learning platform had grown feature by feature until the daily
-experience felt like work *about* studying rather than studying itself.
-Students bounced between disconnected screens, and the most common action —
-"what do I do next?" — took the most clicks.
+Educational organizations run on disconnected tools and manual processes:
+student services in one place, content somewhere else, operations in
+spreadsheets. On the student side the stakes are high and the experience is
+overwhelming — broad syllabi, static material that loses attention, and uneven
+access to good preparation.
 
-## What I did
+The brief was a single platform that could serve many institutions at once:
+flexible enough to adapt per organization, simple enough that students open it
+daily, and structured enough to scale without the cost ballooning with every
+new feature.
 
-I ran a discovery sprint with students and teachers, mapped the real daily
-journey, and rebuilt the experience around a single focused workspace.
+## Market & opportunity
 
-<DeviceMockup url="zidney.com">
-  <img src="/work/zidney/screenshot.png" alt="Zidney redesigned dashboard" className="absolute inset-0 h-auto w-full object-top" />
-</DeviceMockup>
+Demand for online exam preparation and proctoring has grown fast — online
+education and remote work (accelerated by COVID-19) pushed assessment online,
+while raising real concerns about security, privacy, and cheating. It's a large,
+active market with established players — Chegg, Pearson VUE, ExamSoft, ProctorU,
+Honorlock — but a fragmented one: most tools do a single job well and leave the
+rest to someone else.
 
-<MetricBlock
-  metrics={[
-    { value: "+38%", label: "Task completion" },
-    { value: "-52%", label: "Support tickets" },
-    { value: "4.7/5", label: "Satisfaction" },
-    { value: "3.25x", label: "CLI uplift" },
+## Competitive landscape
+
+I mapped both sides of the market. Preparation and learning tools — Quizlet,
+Quizizz, Kahoot, Brainscape, GoConqr, Khan Academy, Coursera — are engaging but
+stop at study; they don't run secure exams. Proctoring tools — TestWe, ProctorU,
+Examity, Honorlock, Proctorio — are secure and feature-rich, but expensive and
+walled off from preparation.
+
+Scoring them on one matrix, a column kept coming up empty across every proctoring
+competitor: **affordable pricing**. That gap became the wedge — Zidney carries a
+student from engaging preparation, through a secure proctored exam, to
+institutional analytics, at a price the institutions in our market can actually
+pay.
+
+## The approach
+
+I owned the product end to end — the vision and service architecture, the
+design system, and the frontend in Vue 3 and TypeScript. The defining decision
+was a **modular, multi-tenant SaaS architecture**: build a capability once and
+reuse it across organizations and across three role-based experiences. That
+keeps implementation and maintenance cost predictable as the platform grows
+instead of multiplying with it.
+
+## One platform, three surfaces
+
+Everything runs on one shared foundation and one component library, exposed as
+three distinct experiences (shown in the slider above):
+
+- **Students** get a focused daily workspace — continue learning, resume exams,
+  follow a progress path, and collect certifications.
+- **Staff** author content in a structured question builder: subjects,
+  categories, answer explanations, and per-exam settings.
+- **Operators** read the platform at a glance — active users, sessions, revenue
+  breakdown, and growth by region.
+
+## What the platform does
+
+The product spans the full assessment lifecycle, assembled from reusable parts
+rather than bolted-together tools:
+
+- **Prepare** — personalized study plans built from a diagnostic, interactive
+  materials, gamified progress, peer-to-peer study, expert tutoring, and offline
+  access.
+- **Examine & proctor** — secure exam delivery, live and AI-assisted proctoring,
+  identity verification, browser lockdown, screen recording, and AI plagiarism
+  detection.
+- **Operate** — exam analytics, customizable reports, content authoring, and
+  multi-institution administration.
+
+Accessibility, multi-language support, real-time feedback, and a mobile app run
+across all three — so the same capability behaves consistently wherever it
+appears.
+
+## The product, live
+
+The interactive prototypes below are the real Figma flows. Click through them.
+
+The **student dashboard** — where learners spend their day: pick up a course,
+resume an exam, and watch their progress path fill in.
+
+<FigmaEmbed
+  url="https://www.figma.com/proto/ZObEWTAE73EJvLv6oqnlqZ/Zidney---Dashboard--customer-?node-id=1360-6679&t=kIlRTAfxPoCxGwsO-1"
+  title="Student dashboard — interactive prototype"
+/>
+
+The **admin console** — where staff build the question bank and shape exams,
+with the same components the student side consumes.
+
+<FigmaEmbed
+  url="https://www.figma.com/proto/JSpVg443nUaOLyRUllJHvR/Zidney---Dashboard--admin-?node-id=164-728"
+  title="Admin console — interactive prototype"
+/>
+
+## The marketing site
+
+The platform needed two front doors. A **B2C site** to convert individual
+students, and a **B2B site** to pitch institutions — both built on the same
+brand system so the story stays consistent from first visit to signed contract.
+
+<FigmaEmbed
+  url="https://www.figma.com/proto/tFcQWWKgoUn9cdsieWTZnJ/Zidney---Website?node-id=2402-22917"
+  title="B2C website — interactive prototype"
+/>
+
+<FigmaEmbed
+  url="https://www.figma.com/proto/tFcQWWKgoUn9cdsieWTZnJ/Zidney---Website?node-id=265-3"
+  title="B2B website — interactive prototype"
+/>
+
+## Selected screens
+
+A spread across the platform — learner, exam, authoring, and operator. Drag to
+scrub, click any screen to enlarge.
+
+<DesignMarquee
+  images={[
+    { src: "/work/zidney/dashboard-analytics.png", alt: "Operator analytics dashboard — users, sessions, revenue, growth by region" },
+    { src: "/work/zidney/design-course.png", alt: "Student course view — assessments, exams, and scheduled exams" },
+    { src: "/work/zidney/dashboard-student.png", alt: "Student home — continue learning, daily goal, progress path, certifications" },
+    { src: "/work/zidney/design-assessment.png", alt: "Assessment intro — time, question count, lessons, and rules" },
+    { src: "/work/zidney/design-exam.png", alt: "Exam question — ordering interaction with flagging and hints" },
+    { src: "/work/zidney/design-review.png", alt: "Exam review — reading passage with scored true/false questions" },
+    { src: "/work/zidney/dashboard-admin.png", alt: "Admin question builder — subjects, categories, answer explanations" },
+    { src: "/work/zidney/design-add-file.png", alt: "Admin add-file — upload, metadata, subjects and divisions, categories" },
+    { src: "/work/zidney/design-currencies.png", alt: "Super-admin library — currencies table with codes, symbols, and status" },
   ]}
 />
 
-## The outcome
+## Design system
 
-A calmer, faster product that students actually open by choice — and a design
-system the team can extend without re-litigating the basics every sprint.
+A single set of tokens and components backs every surface, so a decision made
+once stays consistent everywhere. New screens assemble from existing parts
+rather than being drawn from scratch — which is precisely what makes a student
+app, an admin console, two marketing sites, and an operator dashboard
+maintainable by a small team.
+
+## The result
+
+A scalable SaaS foundation that standardizes educational workflows into one
+digital platform and is ready for multi-institution rollout.
+
+<MetricBlock
+  metrics={[
+    { value: "3", label: "Role-based apps" },
+    { value: "1", label: "Shared design system" },
+    { value: "Multi-tenant", label: "SaaS architecture" },
+    { value: "Vue 3 + TS", label: "Frontend stack" },
+  ]}
+/>
+
+The component-driven architecture and shared platform services cut the effort
+of every future feature — consistency comes for free, and new institution
+rollouts build on the same foundation instead of starting over.
